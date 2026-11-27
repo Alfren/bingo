@@ -5,8 +5,22 @@
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#FFF7E8" />
-    <meta name="color-scheme" content="light" />
     <meta name="application-name" content="Bingo" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("bingo-color-mode");
+          var dark = stored
+            ? stored === "dark"
+            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", dark ? "#141223" : "#FFF7E8");
+        } catch (error) {
+          // Ignore storage/matchMedia failures.
+        }
+      })();
+    </script>
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />

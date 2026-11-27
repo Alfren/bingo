@@ -9,7 +9,7 @@ import {
 import { colors } from "../theme";
 
 const TONES = {
-  default: { background: colors.paper, icon: null },
+  default: { background: colors.peach, icon: null },
   success: {
     background: colors.mint,
     icon: <CheckCircle fontSize="small" />,
@@ -61,9 +61,9 @@ const ArcadeSnackbar = forwardRef(function ArcadeSnackbar(props, ref) {
         py: 1.5,
         backgroundColor: tone.background,
         color: colors.ink,
-        border: `3px solid ${colors.ink}`,
+        border: "3px solid var(--arcade-stroke)",
         borderRadius: 18,
-        boxShadow: `5px 5px 0 ${colors.ink}`,
+        boxShadow: "5px 5px 0 var(--arcade-stroke)",
         fontWeight: 800,
         fontSize: "0.95rem",
         lineHeight: 1.35,

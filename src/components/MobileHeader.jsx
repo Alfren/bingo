@@ -1,7 +1,6 @@
 import { Add, Menu as MenuIcon } from "@mui/icons-material";
 import { Box, Button, IconButton } from "@mui/material";
 import Wordmark from "./Wordmark";
-import { colors } from "../theme";
 
 const MobileHeader = ({ onOpenDrawer, onNewGame }) => (
   <Box
@@ -15,9 +14,9 @@ const MobileHeader = ({ onOpenDrawer, onNewGame }) => (
       gap: 1,
       px: 1.5,
       py: 1.25,
-      backgroundColor: "rgba(255, 247, 232, 0.88)",
+      backgroundColor: "var(--arcade-header-bg)",
       backdropFilter: "blur(12px)",
-      borderBottom: `2px solid ${colors.ink}`,
+      borderBottom: "2px solid var(--arcade-stroke)",
     }}
   >
     <IconButton aria-label="Open games list" onClick={onOpenDrawer}>

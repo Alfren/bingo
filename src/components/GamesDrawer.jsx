@@ -7,7 +7,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Code,
+  DarkMode,
   DeleteForever,
+  LightMode,
   MoreVert,
 } from "@mui/icons-material";
 import {
@@ -27,6 +29,7 @@ import {
   Typography,
 } from "@mui/material";
 import Wordmark from "./Wordmark";
+import { useColorMode } from "../colorMode";
 import { colors } from "../theme";
 import { getGroupAccent } from "../utils/groupColors";
 
@@ -46,6 +49,7 @@ const GamesDrawer = ({
   onToggleCollapsed,
 }) => {
   const theme = useTheme();
+  const { mode, toggle: toggleColorMode } = useColorMode();
   const isTablet = useMediaQuery(theme.breakpoints.up("sm"));
   const [anchorEl, setAnchorEl] = useState(null);
   const menuOpen = Boolean(anchorEl);
@@ -77,7 +81,9 @@ const GamesDrawer = ({
         </Button>
       </Box>
 
-      <Divider sx={{ borderColor: colors.ink, borderBottomWidth: 1 }} />
+      <Divider
+        sx={{ borderColor: "var(--arcade-stroke)", borderBottomWidth: 1 }}
+      />
 
       <Stack
         direction="row"
@@ -102,7 +108,7 @@ const GamesDrawer = ({
         <Chip
           size="small"
           label={groups.length}
-          sx={{ backgroundColor: colors.white }}
+          sx={{ backgroundColor: "var(--arcade-chip-bg)" }}
         />
       </Stack>
 
@@ -138,15 +144,20 @@ const GamesDrawer = ({
                     px: 1.25,
                     py: 1,
                     borderRadius: 3,
-                    border: `2px solid ${active ? colors.ink : "transparent"}`,
+                    color: active ? colors.ink : "text.primary",
+                    border: `2px solid ${
+                      active ? "var(--arcade-stroke)" : "transparent"
+                    }`,
                     backgroundColor: active ? accent : "transparent",
-                    boxShadow: active ? `3px 3px 0 ${colors.ink}` : "none",
+                    boxShadow: active
+                      ? "3px 3px 0 var(--arcade-stroke)"
+                      : "none",
                     "&.Mui-selected": { backgroundColor: accent },
                     "&.Mui-selected:hover": { backgroundColor: accent },
                     "&:hover": {
                       backgroundColor: active
                         ? accent
-                        : "rgba(27, 27, 47, 0.05)",
+                        : "rgba(127, 127, 150, 0.12)",
                     },
                   }}
                 >
@@ -157,7 +168,7 @@ const GamesDrawer = ({
                       flexShrink: 0,
                       mr: 1.25,
                       borderRadius: "50%",
-                      border: `2px solid ${colors.ink}`,
+                      border: "2px solid var(--arcade-stroke)",
                       backgroundColor: accent,
                     }}
                   />
@@ -170,7 +181,12 @@ const GamesDrawer = ({
                     </Typography>
                     <Typography
                       variant="caption"
-                      sx={{ fontWeight: 700, color: "text.secondary" }}
+                      sx={{
+                        fontWeight: 700,
+                        color: active
+                          ? "rgba(27, 27, 47, 0.72)"
+                          : "text.secondary",
+                      }}
                     >
                       {Number(group.min)}–{Number(group.min) + total - 1} ·{" "}
                       {next}/{total}
@@ -198,7 +214,7 @@ const GamesDrawer = ({
         )}
       </Box>
 
-      <Divider sx={{ borderColor: colors.ink }} />
+      <Divider sx={{ borderColor: "var(--arcade-stroke)" }} />
 
       <Box
         sx={{
@@ -223,6 +239,25 @@ const GamesDrawer = ({
           </Box>{" "}
           by Mein Mann, Wizard
         </Typography>
+        <Tooltip
+          title={
+            mode === "dark" ? "Switch to light mode" : "Switch to dark mode"
+          }
+        >
+          <IconButton
+            size="small"
+            aria-label={
+              mode === "dark" ? "Switch to light mode" : "Switch to dark mode"
+            }
+            onClick={toggleColorMode}
+          >
+            {mode === "dark" ? (
+              <LightMode fontSize="small" />
+            ) : (
+              <DarkMode fontSize="small" />
+            )}
+          </IconButton>
+        </Tooltip>
         <Tooltip title="Settings">
           <IconButton
             size="small"
@@ -278,8 +313,8 @@ const GamesDrawer = ({
   const paperSx = {
     width: DRAWER_WIDTH,
     boxSizing: "border-box",
-    backgroundColor: colors.paper,
-    borderRight: `3px solid ${colors.ink}`,
+    backgroundColor: theme.palette.background.paper,
+    borderRight: "3px solid var(--arcade-stroke)",
   };
 
   if (isTablet) {
@@ -329,9 +364,10 @@ const GamesDrawer = ({
               width: 34,
               height: 64,
               borderRadius: "0 16px 16px 0",
-              border: `3px solid ${colors.ink}`,
+              border: "3px solid var(--arcade-stroke)",
               backgroundColor: colors.yellow,
-              boxShadow: `3px 3px 0 ${colors.ink}`,
+              color: colors.ink,
+              boxShadow: "3px 3px 0 var(--arcade-stroke)",
               transition: "left 220ms ease, background-color 120ms ease",
               "&:hover": { backgroundColor: colors.yellow },
             }}

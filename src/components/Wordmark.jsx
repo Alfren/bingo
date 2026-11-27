@@ -10,9 +10,9 @@ const Wordmark = () => (
       alignSelf: "flex-start",
       alignItems: "baseline",
       backgroundColor: colors.yellow,
-      border: `3px solid ${colors.ink}`,
+      border: "3px solid var(--arcade-stroke)",
       borderRadius: "14px 18px 16px 20px",
-      boxShadow: `3px 3px 0 ${colors.ink}`,
+      boxShadow: "3px 3px 0 var(--arcade-stroke)",
       transform: "rotate(-2deg)",
     }}
   >
@@ -23,6 +23,7 @@ const Wordmark = () => (
         fontSize: { xs: "1.3rem", sm: "1.55rem" },
         lineHeight: 1,
         letterSpacing: "0.02em",
+        color: colors.ink,
       }}
     >
       BINGO

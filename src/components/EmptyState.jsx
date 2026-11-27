@@ -40,8 +40,8 @@ const EmptyState = ({ onCreate }) => (
               display: "grid",
               placeItems: "center",
               backgroundColor: LETTER_COLORS[index],
-              border: `3px solid ${colors.ink}`,
-              boxShadow: `4px 4px 0 ${colors.ink}`,
+              border: "3px solid var(--arcade-stroke)",
+              boxShadow: "4px 4px 0 var(--arcade-stroke)",
               transform: `rotate(${index % 2 === 0 ? -3 : 3}deg)`,
             }}
           >
@@ -50,6 +50,7 @@ const EmptyState = ({ onCreate }) => (
                 fontFamily: displayFont,
                 fontWeight: 700,
                 fontSize: { xs: "1.2rem", sm: "1.9rem" },
+                color: colors.ink,
               }}
             >
               {letter}

@@ -18,9 +18,9 @@ const BingoBall = ({ value = null, accent = colors.yellow }) => {
         width: { xs: 164, sm: 190 },
         height: { xs: 164, sm: 190 },
         borderRadius: "50%",
-        border: `4px solid ${colors.ink}`,
-        backgroundColor: idle ? colors.white : accent,
-        boxShadow: `8px 8px 0 ${colors.ink}`,
+        border: "4px solid var(--arcade-stroke)",
+        backgroundColor: idle ? "var(--arcade-surface)" : accent,
+        boxShadow: "8px 8px 0 var(--arcade-stroke)",
         display: "grid",
         placeItems: "center",
         "&::before": {
@@ -28,7 +28,8 @@ const BingoBall = ({ value = null, accent = colors.yellow }) => {
           position: "absolute",
           inset: 13,
           borderRadius: "50%",
-          border: "2px dashed rgba(27, 27, 47, 0.32)",
+          border: "2px dashed var(--arcade-stroke)",
+          opacity: 0.35,
         },
         "&::after": {
           content: '""',
@@ -54,7 +55,7 @@ const BingoBall = ({ value = null, accent = colors.yellow }) => {
           fontWeight: 700,
           lineHeight: 1,
           fontSize: idle ? { xs: "4rem", sm: "4.8rem" } : fontSize,
-          color: idle ? "rgba(27, 27, 47, 0.25)" : colors.ink,
+          color: idle ? "text.disabled" : colors.ink,
         }}
       >
         {label}

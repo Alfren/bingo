@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import GamesDrawer from "./GamesDrawer";
+import { ColorModeContext } from "../colorMode";
 
 const originalMatchMedia = window.matchMedia;
 
@@ -124,6 +125,31 @@ describe("GamesDrawer", () => {
     expect(
       screen.queryByRole("button", { name: "Show Alpha" })
     ).not.toBeInTheDocument();
+  });
+
+  it("toggles color mode from the drawer footer", () => {
+    const toggle = vi.fn();
+
+    render(
+      <ColorModeContext.Provider value={{ mode: "light", toggle }}>
+        <GamesDrawer
+          mobileOpen
+          groups={groups}
+          activeId={1}
+          devMode={false}
+          onClose={vi.fn()}
+          onSelect={vi.fn()}
+          onNewGame={vi.fn()}
+          onToggleDevMode={vi.fn()}
+          onResetAll={vi.fn()}
+        />
+      </ColorModeContext.Provider>
+    );
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Switch to dark mode" })
+    );
+    expect(toggle).toHaveBeenCalledTimes(1);
   });
 
   it("exposes developer mode and reset from settings", () => {

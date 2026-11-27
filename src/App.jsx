@@ -298,7 +298,7 @@ const App = () => {
                   <Chip
                     size="small"
                     label={`${activeIndex + 1} of ${games.length}`}
-                    sx={{ backgroundColor: colors.white }}
+                    sx={{ backgroundColor: "var(--arcade-chip-bg)" }}
                   />
                 )}
               </Stack>
@@ -327,7 +327,7 @@ const App = () => {
                 overflow: "auto",
                 backgroundColor: colors.ink,
                 color: "#F8F8FF",
-                border: `3px solid ${colors.ink}`,
+                border: "3px solid var(--arcade-stroke)",
                 borderRadius: 4,
                 fontSize: "0.8rem",
                 whiteSpace: "pre-wrap",

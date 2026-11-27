@@ -1,3 +1,29 @@
+:root {
+  color-scheme: light;
+  --arcade-bg: #fff7e8;
+  --arcade-header-bg: rgba(255, 247, 232, 0.88);
+  --arcade-stroke: #1b1b2f;
+  --arcade-surface: #ffffff;
+  --arcade-chip-bg: #ffffff;
+  --arcade-dot: rgba(27, 27, 47, 0.09);
+  --arcade-glow-1: rgba(255, 201, 60, 0.4);
+  --arcade-glow-2: rgba(139, 224, 216, 0.35);
+  --arcade-glow-3: rgba(255, 175, 204, 0.3);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --arcade-bg: #141223;
+  --arcade-header-bg: rgba(20, 18, 35, 0.88);
+  --arcade-stroke: #f7f1e3;
+  --arcade-surface: #2a2640;
+  --arcade-chip-bg: #2a2640;
+  --arcade-dot: rgba(247, 241, 227, 0.1);
+  --arcade-glow-1: rgba(255, 201, 60, 0.16);
+  --arcade-glow-2: rgba(139, 224, 216, 0.13);
+  --arcade-glow-3: rgba(255, 175, 204, 0.11);
+}
+
 html,
 body,
 #root {
@@ -6,30 +32,25 @@ body,
 
 body {
   margin: 0;
-  background-color: #fff7e8;
+  background-color: var(--arcade-bg);
   background-image:
-    radial-gradient(
-      circle at 10% 6%,
-      rgba(255, 201, 60, 0.4),
-      transparent 30rem
-    ),
-    radial-gradient(
-      circle at 92% 10%,
-      rgba(139, 224, 216, 0.35),
-      transparent 28rem
-    ),
+    radial-gradient(circle at 10% 6%, var(--arcade-glow-1), transparent 30rem),
+    radial-gradient(circle at 92% 10%, var(--arcade-glow-2), transparent 28rem),
     radial-gradient(
       circle at 50% 108%,
-      rgba(255, 175, 204, 0.3),
+      var(--arcade-glow-3),
       transparent 34rem
     ),
-    radial-gradient(rgba(27, 27, 47, 0.09) 1px, transparent 1px);
+    radial-gradient(var(--arcade-dot) 1px, transparent 1px);
   background-size:
     auto,
     auto,
     auto,
     22px 22px;
   background-attachment: fixed;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
 }
 
 @keyframes ball-pop {

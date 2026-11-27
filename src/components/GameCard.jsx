@@ -64,7 +64,7 @@ const GameCard = ({ group, onDraw, onReset, onDelete }) => {
           height: 10,
           flexShrink: 0,
           backgroundColor: accent,
-          borderBottom: `3px solid ${colors.ink}`,
+          borderBottom: "3px solid var(--arcade-stroke)",
         }}
       />
       <CardContent
@@ -92,7 +92,11 @@ const GameCard = ({ group, onDraw, onReset, onDelete }) => {
           <Chip
             size="small"
             label={`${next} / ${total}`}
-            sx={{ mt: 0.5, flexShrink: 0, backgroundColor: colors.white }}
+            sx={{
+              mt: 0.5,
+              flexShrink: 0,
+              backgroundColor: "var(--arcade-chip-bg)",
+            }}
           />
           <Tooltip title="Game options">
             <IconButton
@@ -127,9 +131,10 @@ const GameCard = ({ group, onDraw, onReset, onDelete }) => {
                 py: 0.35,
                 zIndex: 2,
                 backgroundColor: colors.yellow,
-                border: `3px solid ${colors.ink}`,
+                border: "3px solid var(--arcade-stroke)",
                 borderRadius: 999,
-                boxShadow: `3px 3px 0 ${colors.ink}`,
+                boxShadow: "3px 3px 0 var(--arcade-stroke)",
+                color: colors.ink,
                 fontFamily: displayFont,
                 fontWeight: 700,
                 fontSize: "1.05rem",
@@ -230,9 +235,14 @@ const GameCard = ({ group, onDraw, onReset, onDelete }) => {
                       placeItems: "center",
                       fontSize: "0.85rem",
                       fontWeight: 900,
-                      border: `2px solid ${colors.ink}`,
-                      backgroundColor: latest ? accent : colors.white,
-                      boxShadow: latest ? `2px 2px 0 ${colors.ink}` : "none",
+                      color: latest ? colors.ink : "text.primary",
+                      border: "2px solid var(--arcade-stroke)",
+                      backgroundColor: latest
+                        ? accent
+                        : "var(--arcade-surface)",
+                      boxShadow: latest
+                        ? "2px 2px 0 var(--arcade-stroke)"
+                        : "none",
                     }}
                   >
                     {number}

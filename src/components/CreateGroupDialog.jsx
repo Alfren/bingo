@@ -79,7 +79,8 @@ const CreateGroupDialog = ({ open, onClose, onCreate }) => {
             display: "grid",
             placeItems: "center",
             backgroundColor: colors.yellow,
-            border: `2px solid ${colors.ink}`,
+            border: "2px solid var(--arcade-stroke)",
+            color: colors.ink,
           }}
         >
           <Casino fontSize="small" />
