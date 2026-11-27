@@ -1,1 +1,51 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/bingo/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="description" content="Random Number Bingo"/><title>Random Number Bingo</title><script defer="defer" src="/bingo/static/js/main.c03aee57.js"></script><link href="/bingo/static/css/main.5543e336.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/bingo/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#FFF7E8" />
+    <meta name="application-name" content="Bingo" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("bingo-color-mode");
+          var dark = stored
+            ? stored === "dark"
+            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", dark ? "#141223" : "#FFF7E8");
+        } catch (error) {
+          // Ignore storage/matchMedia failures.
+        }
+      })();
+    </script>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bingo" />
+    <meta property="og:title" content="Random Number Bingo" />
+    <meta
+      property="og:description"
+      content="Random Number Bingo — create shuffled number groups and reveal the next number one at a time."
+    />
+    <meta property="og:url" content="https://alfren.github.io/bingo/" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Random Number Bingo" />
+    <meta
+      name="twitter:description"
+      content="Random Number Bingo — create shuffled number groups and reveal the next number one at a time."
+    />
+    <meta name="description" content="Random Number Bingo" />
+    <title>Random Number Bingo</title>
+    <script type="module" crossorigin src="/bingo/assets/index-DPYTSeDG.js"></script>
+    <link rel="stylesheet" crossorigin href="/bingo/assets/index-D3FYm6JV.css">
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
