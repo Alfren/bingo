@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import {
   Casino,
   DeleteOutlined,
@@ -27,7 +27,6 @@ import { getGroupAccent } from "../utils/groupColors";
 
 const GameCard = ({ group, onDraw, onReset, onDelete }) => {
   const [anchorEl, setAnchorEl] = useState(null);
-  const historyRef = useRef(null);
 
   const total = Number(group.total);
   const next = Number(group.next);
@@ -40,12 +39,6 @@ const GameCard = ({ group, onDraw, onReset, onDelete }) => {
   const progress = total > 0 ? (next / total) * 100 : 0;
   const accent = getGroupAccent(group);
   const menuOpen = Boolean(anchorEl);
-
-  useEffect(() => {
-    if (historyRef.current) {
-      historyRef.current.scrollLeft = historyRef.current.scrollWidth;
-    }
-  }, [next]);
 
   const closeMenu = () => setAnchorEl(null);
 
@@ -209,15 +202,13 @@ const GameCard = ({ group, onDraw, onReset, onDelete }) => {
               Drawn
             </Typography>
             <Box
-              ref={historyRef}
               aria-label="Drawn numbers"
               sx={{
                 display: "flex",
+                flexWrap: "wrap",
                 gap: 1,
-                overflowX: "auto",
                 py: 0.75,
                 px: 0.25,
-                scrollbarWidth: "thin",
               }}
             >
               {drawn.map((number, index) => {

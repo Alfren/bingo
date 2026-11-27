@@ -28,6 +28,7 @@ const CreateGroupDialog = ({ open, onClose, onCreate }) => {
   const [groupName, setGroupName] = useState("");
   const [groupMin, setGroupMin] = useState("");
   const [groupCount, setGroupCount] = useState("");
+  const [viewportHeight, setViewportHeight] = useState(null);
 
   useEffect(() => {
     if (!open) {
@@ -36,6 +37,21 @@ const CreateGroupDialog = ({ open, onClose, onCreate }) => {
       setGroupCount("");
     }
   }, [open]);
+
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport) return undefined;
+
+    const updateHeight = () => setViewportHeight(viewport.height);
+    updateHeight();
+    viewport.addEventListener("resize", updateHeight);
+    viewport.addEventListener("scroll", updateHeight);
+
+    return () => {
+      viewport.removeEventListener("resize", updateHeight);
+      viewport.removeEventListener("scroll", updateHeight);
+    };
+  }, []);
 
   const min = Number(groupMin);
   const count = Number(groupCount);
@@ -60,14 +76,36 @@ const CreateGroupDialog = ({ open, onClose, onCreate }) => {
     setGroupCount(String(presetCount));
   };
 
+  // Keep the dialog inside the visible area when the on-screen keyboard opens.
+  const dialogMaxHeight = viewportHeight
+    ? `${Math.max(viewportHeight - 32, 240)}px`
+    : { xs: "calc(100dvh - 24px)", sm: "calc(100dvh - 64px)" };
+
   return (
-    <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
+    <Dialog
+      open={open}
+      onClose={onClose}
+      fullWidth
+      maxWidth="sm"
+      scroll="paper"
+      sx={{ "& .MuiDialog-container": { alignItems: "flex-start" } }}
+      slotProps={{
+        paper: {
+          sx: {
+            maxHeight: dialogMaxHeight,
+            m: { xs: 1.5, sm: 2.5 },
+            mt: { xs: 1.5, sm: 3 },
+          },
+        },
+      }}
+    >
       <DialogTitle
         sx={{
           display: "flex",
           alignItems: "center",
           gap: 1.25,
           pr: 2,
+          py: { xs: 1.5, sm: 2 },
         }}
       >
         <Box
@@ -96,8 +134,8 @@ const CreateGroupDialog = ({ open, onClose, onCreate }) => {
         </IconButton>
       </DialogTitle>
 
-      <DialogContent>
-        <Typography sx={{ mb: 2.5, color: "text.secondary", fontWeight: 700 }}>
+      <DialogContent sx={{ pt: { xs: 1, sm: 1.5 }, px: { xs: 2, sm: 3 } }}>
+        <Typography sx={{ mb: 2, color: "text.secondary", fontWeight: 700 }}>
           Give it a name, pick the number range, and you&apos;re ready to call.
         </Typography>
 
@@ -105,7 +143,6 @@ const CreateGroupDialog = ({ open, onClose, onCreate }) => {
           <TextField
             label="Game name"
             value={groupName}
-            autoFocus
             fullWidth
             onChange={(event) => setGroupName(event.target.value)}
           />
@@ -172,7 +209,7 @@ const CreateGroupDialog = ({ open, onClose, onCreate }) => {
         </Stack>
       </DialogContent>
 
-      <DialogActions sx={{ p: 3, pt: 1 }}>
+      <DialogActions sx={{ p: { xs: 2, sm: 3 }, pt: 1 }}>
         <Button color="inherit" onClick={onClose}>
           Cancel
         </Button>
