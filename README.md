@@ -38,9 +38,14 @@ The dev server listens on port 3001: http://localhost:3001/bingo/
 
 ## Deployment
 
-`npm run deploy` publishes the production build from `dist/` to GitHub
-Pages via the `gh-pages` package. The `base` set in `vite.config.js`
-(`/bingo/`) must match the repository name for the site to load correctly.
+Pushes to `master` trigger `.github/workflows/pages.yml`, which builds the
+app and deploys `dist/` to GitHub Pages using GitHub Actions. The repository
+must have **Settings → Pages → Source** set to **GitHub Actions**.
 
-Pushes and pull requests to `master` run the CI workflow (lint, format
-check, tests, build) and CodeQL analysis.
+`npm run deploy` still builds and publishes `dist/` to the `gh-pages`
+branch for branch-based Pages setups; it is not used by the Actions
+deployment. The `base` set in `vite.config.js` (`/bingo/`) must match the
+repository name for the site to load correctly.
+
+Pushes and pull requests run the CI workflow (lint, format check, tests,
+build) and CodeQL analysis. Pushes to `master` also deploy to Pages.
