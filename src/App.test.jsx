@@ -28,7 +28,7 @@ describe("App", () => {
       screen.getByRole("button", { name: "Create your first game" })
     );
 
-    fireEvent.change(await screen.findByLabelText("Game name"), {
+    fireEvent.change(await screen.findByLabelText(/Game name/), {
       target: { value: "Friday night" },
     });
     fireEvent.click(screen.getByRole("button", { name: "75-ball" }));
@@ -42,5 +42,28 @@ describe("App", () => {
 
     fireEvent.click(drawButton);
     expect(await screen.findByText("1 / 75")).toBeInTheDocument();
+  });
+
+  it("shows an inline error for an existing game name", async () => {
+    renderApp();
+
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Create your first game" })
+    );
+    fireEvent.change(await screen.findByLabelText(/Game name/), {
+      target: { value: "Friday night" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "75-ball" }));
+    fireEvent.click(screen.getByRole("button", { name: "Create game" }));
+    expect(await screen.findByText("Friday night")).toBeInTheDocument();
+
+    fireEvent.click(await screen.findByRole("button", { name: "New game" }));
+    fireEvent.change(await screen.findByLabelText(/Game name/), {
+      target: { value: "friday night" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "75-ball" }));
+    fireEvent.click(screen.getByRole("button", { name: "Create game" }));
+
+    expect(await screen.findByText(/already in use/i)).toBeInTheDocument();
   });
 });

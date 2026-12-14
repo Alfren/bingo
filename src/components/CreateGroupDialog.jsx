@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Casino, Close } from "@mui/icons-material";
 import {
   Box,
@@ -24,17 +24,22 @@ const clampNumber = (value, max) => {
   return String(Math.min(Math.max(num, 0), max));
 };
 
-const CreateGroupDialog = ({ open, onClose, onCreate }) => {
+const CreateGroupDialog = ({ open, onClose, onCreate, existingNames = [] }) => {
   const [groupName, setGroupName] = useState("");
   const [groupMin, setGroupMin] = useState("");
   const [groupCount, setGroupCount] = useState("");
   const [viewportHeight, setViewportHeight] = useState(null);
+  const [showErrors, setShowErrors] = useState(false);
+  const nameRef = useRef(null);
+  const minRef = useRef(null);
+  const countRef = useRef(null);
 
   useEffect(() => {
     if (!open) {
       setGroupName("");
       setGroupMin("");
       setGroupCount("");
+      setShowErrors(false);
     }
   }, [open]);
 
@@ -55,20 +60,59 @@ const CreateGroupDialog = ({ open, onClose, onCreate }) => {
 
   const min = Number(groupMin);
   const count = Number(groupCount);
-  const isValid =
-    groupName.trim().length > 0 &&
-    groupCount !== "" &&
-    Number.isInteger(count) &&
-    count >= 1 &&
-    count <= MAX_GROUP_COUNT &&
+  const trimmedName = groupName.trim();
+  const duplicateName =
+    trimmedName.length > 0 &&
+    existingNames.some(
+      (name) => String(name).trim().toLowerCase() === trimmedName.toLowerCase()
+    );
+
+  const nameValid = trimmedName.length > 0 && !duplicateName;
+  const minValid =
     groupMin !== "" &&
     Number.isInteger(min) &&
     min >= 0 &&
     min <= MAX_LOWEST_NUMBER;
+  const countValid =
+    groupCount !== "" &&
+    Number.isInteger(count) &&
+    count >= 1 &&
+    count <= MAX_GROUP_COUNT;
+  const isValid = nameValid && minValid && countValid;
+
+  const nameError = duplicateName
+    ? `“${trimmedName}” is already in use. Choose a different name.`
+    : showErrors && !trimmedName
+      ? "Enter a game name."
+      : "";
+  const minError =
+    showErrors && !minValid
+      ? groupMin === ""
+        ? "Enter the lowest number."
+        : `Use a whole number from 0 to ${MAX_LOWEST_NUMBER.toLocaleString()}.`
+      : "";
+  const countError =
+    showErrors && !countValid
+      ? groupCount === ""
+        ? "Enter how many numbers."
+        : `Choose between 1 and ${MAX_GROUP_COUNT} numbers.`
+      : "";
 
   const submit = () => {
-    if (!isValid) return;
-    onCreate({ groupName, groupCount, groupMin });
+    setShowErrors(true);
+
+    if (!isValid) {
+      if (!nameValid) {
+        nameRef.current?.focus();
+      } else if (!minValid) {
+        minRef.current?.focus();
+      } else if (!countValid) {
+        countRef.current?.focus();
+      }
+      return;
+    }
+
+    onCreate({ groupName: trimmedName, groupCount, groupMin });
   };
 
   const applyPreset = (presetCount) => {
@@ -141,32 +185,43 @@ const CreateGroupDialog = ({ open, onClose, onCreate }) => {
 
         <Stack spacing={2}>
           <TextField
+            inputRef={nameRef}
             label="Game name"
             value={groupName}
             fullWidth
+            required
+            error={Boolean(nameError)}
+            helperText={nameError || undefined}
             onChange={(event) => setGroupName(event.target.value)}
           />
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
             <TextField
+              inputRef={minRef}
               label="Lowest number"
               value={groupMin}
               type="number"
               fullWidth
+              required
+              error={Boolean(minError)}
+              helperText={minError || undefined}
               onChange={(event) =>
                 setGroupMin(clampNumber(event.target.value, MAX_LOWEST_NUMBER))
               }
               slotProps={{ htmlInput: { min: 0, max: MAX_LOWEST_NUMBER } }}
             />
             <TextField
+              inputRef={countRef}
               label="How many numbers"
               value={groupCount}
               type="number"
               fullWidth
+              required
+              error={Boolean(countError)}
               onChange={(event) =>
                 setGroupCount(clampNumber(event.target.value, MAX_GROUP_COUNT))
               }
               slotProps={{ htmlInput: { min: 1, max: MAX_GROUP_COUNT } }}
-              helperText="1–1000 numbers"
+              helperText={countError || `1–${MAX_GROUP_COUNT} numbers`}
             />
           </Stack>
 
@@ -213,7 +268,7 @@ const CreateGroupDialog = ({ open, onClose, onCreate }) => {
         <Button color="inherit" onClick={onClose}>
           Cancel
         </Button>
-        <Button variant="contained" onClick={submit} disabled={!isValid}>
+        <Button variant="contained" onClick={submit}>
           Create game
         </Button>
       </DialogActions>

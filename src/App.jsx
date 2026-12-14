@@ -44,7 +44,9 @@ const App = () => {
       console.error(error);
       setGroups([]);
       setActiveId(null);
-      msg("Error loading games..", { variant: "error" });
+      msg("Couldn't load your games. Refresh and try again.", {
+        variant: "error",
+      });
     }
   };
 
@@ -61,6 +63,24 @@ const App = () => {
 
   const createGroup = async ({ groupName, groupCount, groupMin }) => {
     const name = groupName.trim();
+
+    if (!name) {
+      msg("Enter a game name before creating the game.", {
+        variant: "error",
+      });
+      return;
+    }
+
+    const duplicate = (groups ?? []).some(
+      (group) => group.name.trim().toLowerCase() === name.toLowerCase()
+    );
+    if (duplicate) {
+      msg(`A game named “${name}” already exists. Choose a different name.`, {
+        variant: "error",
+      });
+      return;
+    }
+
     try {
       const id = await addGroup({
         name,
@@ -75,8 +95,15 @@ const App = () => {
       await refreshGroups(id);
     } catch (error) {
       console.error(error);
-      msg("Error while creating game..", { variant: "error" });
-      msg(error?.message ?? `${error}`, { variant: "error" });
+      const isDuplicate =
+        error?.name === "ConstraintError" ||
+        /constraint/i.test(error?.message ?? "");
+      msg(
+        isDuplicate
+          ? `A game named “${name}” already exists. Choose a different name.`
+          : "Couldn't create the game. Please try again.",
+        { variant: "error" }
+      );
     }
   };
 
@@ -87,8 +114,9 @@ const App = () => {
       return true;
     } catch (error) {
       console.error(error);
-      msg("Error updating game..", { variant: "error" });
-      msg(error?.message ?? `${error}`, { variant: "error" });
+      msg("Couldn't update the game. Please try again.", {
+        variant: "error",
+      });
       return false;
     }
   };
@@ -171,8 +199,9 @@ const App = () => {
       msg("Game deleted", { variant: "success" });
     } catch (error) {
       console.error(error);
-      msg("Error deleting game..", { variant: "error" });
-      msg(error?.message ?? `${error}`, { variant: "error" });
+      msg("Couldn't delete the game. Please try again.", {
+        variant: "error",
+      });
     }
   };
 
@@ -194,8 +223,9 @@ const App = () => {
       msg("All data reset", { variant: "success" });
     } catch (error) {
       console.error(error);
-      msg("Error resetting data..", { variant: "error" });
-      msg(error?.message ?? `${error}`, { variant: "error" });
+      msg("Couldn't reset your data. Please try again.", {
+        variant: "error",
+      });
     }
   };
 
@@ -344,6 +374,7 @@ const App = () => {
         open={showCreate}
         onClose={() => setShowCreate(false)}
         onCreate={createGroup}
+        existingNames={games.map((group) => group.name)}
       />
 
       <ConfirmDialog
